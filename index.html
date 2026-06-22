@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+
+    <div id="page-layer" class="bg-[rgba(0,0,0,0.5)] fixed top-0 bottom-0 left-0 right-0 z-[100] hidden"></div>
+
+    <div class="my-5 mx-auto flex flex-col items-center">
+        <h1 class="font-bold">Dinamik Modal Rengini Seç:</h1>
+        <select id="modalColorSelect" class="mt-2 border-1 rounded-xl border-cyan-400 px-3 py-2 focus:outline-0">
+            <option value="b">Beyaz</option>
+            <option value="k">Kırmızı</option>
+            <option value="m">Mavi</option>
+            <option value="y">Yeşil</option>
+            <option value="s">Sarı</option>
+        </select>
+    </div>
+
+    <div class="text-center">
+        <button id="openModalBtn" class="bg-red-400 text-white px-6 py-2 text-xl cursor-pointer" type="button">Statik
+            Modal</button>
+        <button onclick="OpenModal()" class="bg-yellow-400 text-white px-6 py-2 text-xl cursor-pointer"
+            type="button">Dinamik Modal</button>
+    </div>
+
+
+    <div id="modalContent" class="bg-white p-2 max-w-[400px] fixed top-1/2 left-1/2 -translate-1/2 z-[101] hidden">
+        <h1 class="text-2xl font-bold">Modal Başlık</h1>
+        <div class="text-xl my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, nobis?</div>
+        <div class="flex items-center gap-x-2">
+            <button id="cancel" class="bg-red-500 text-white px-4 py-2 text-xl cursor-pointer"
+                type="button">İptal</button>
+            <button id="save" class="bg-green-500 text-white px-4 py-2 text-xl cursor-pointer"
+                type="button">Kaydet</button>
+        </div>
+    </div>
+
+
+    <script>
+
+        function SelectModalButtons() {
+            cancelBtn = modalContent.querySelector("#cancel");
+            saveBtn = modalContent.querySelector("#save");
+            cancelBtn.addEventListener("click", CloseModal);
+            saveBtn.addEventListener("click", CloseModal);
+        }
+
+        function CloseModal() {
+            modalContent.innerHTML = `
+                <h1 class="text-2xl font-bold">Modal Başlık</h1>
+                <div class="text-xl my-5">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam, nobis?</div>
+                <div class="flex items-center gap-x-2">
+                    <button id="cancel" class="bg-red-500 text-white px-4 py-2 text-xl cursor-pointer"
+                        type="button">İptal</button>
+                    <button id="save" class="bg-green-500 text-white px-4 py-2 text-xl cursor-pointer"
+                        type="button">Kaydet</button>
+                </div>
+            `;
+            modalContent.classList.add("hidden");
+            pageLayer.classList.add("hidden");
+            modalState = false;
+            setTimeout(SelectModalButtons, 0);
+        }
+
+        const OpenModal = () => {
+            modalContent.classList.remove("bg-white");
+            let color;
+            switch (modalColorSelect.value) {
+                case 'b':
+                    color = "bg-white";
+                    break;
+                case 'k':
+                    color = "bg-red-400";
+                    break;
+                case 'm':
+                    color = "bg-blue-200";
+                    break;
+                case 'y':
+                    color = "bg-green-300";
+                    break;
+                case 's':
+                    color = "bg-yellow-300";
+                    break;
+            }
+            modalContent.classList.add(color);
+            const title = prompt("Modal Başlık:");
+            const content = prompt("Modal İçerik:");
+            const closeText = prompt("Modal Kapatma Yazısı:");
+            const saveText = prompt("Modal Kaydetme Yazısı:");
+            modalContent.innerHTML = `
+                <h1 class="text-2xl font-bold">${title}</h1>
+                <div class="text-xl my-5">${content}</div>
+                <div class="flex items-center gap-x-2">
+                    <button id="cancel" class="bg-red-500 text-white px-4 py-2 text-xl cursor-pointer"
+                        type="button">${closeText}</button>
+                    <button id="save" class="bg-green-500 text-white px-4 py-2 text-xl cursor-pointer"
+                        type="button">${saveText}</button>
+                </div>
+            `;
+            modalContent.classList.remove("hidden");
+            pageLayer.classList.remove("hidden");
+            modalState = true;
+            setTimeout(SelectModalButtons, 0);
+        }
+
+        const modalColorSelect = document.getElementById("modalColorSelect");
+        modalColorSelect.value = "b";
+
+        const openModalBtn = document.getElementById("openModalBtn");
+        const modalContent = document.getElementById("modalContent");
+        const pageLayer = document.getElementById("page-layer");
+
+        let modalState = false;
+
+        let cancelBtn = modalContent.querySelector("#cancel");
+        let saveBtn = modalContent.querySelector("#save");
+
+        cancelBtn.addEventListener("click", CloseModal);
+        saveBtn.addEventListener("click", CloseModal);
+
+        openModalBtn.addEventListener("click", () => {
+
+            modalState = !modalState;
+
+            if (modalState) {
+                modalContent.classList.remove("hidden");
+                pageLayer.classList.remove("hidden");
+            }
+            else {
+                modalContent.classList.add("hidden");
+                pageLayer.classList.add("hidden");
+            }
+        });
+
+    </script>
+
+
+</body>
+
+</html>
